@@ -8,6 +8,8 @@ permissions:
 
 jobs:
   review:
+    # Dependabot PRs get no secrets and the action rejects bot actors, so skip rather than fail.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
