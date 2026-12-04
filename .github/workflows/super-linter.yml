@@ -1,5 +1,5 @@
 ---
-# Lints the workflow files changed by each push or pull request.
+# Lints the whole repository on each push or pull request.
 name: Lint Code Base
 
 on:
@@ -7,27 +7,18 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
-  statuses: write
 
 jobs:
-  run-lint:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          # Full git history is needed to get a proper list of changed files within `super-linter`
-          fetch-depth: 0
-
-      - name: Lint workflows
-        uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
-        env:
-          VALIDATE_ALL_CODEBASE: false
-          DEFAULT_BRANCH: "main"
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VALIDATE_GITHUB_ACTIONS: true
-          # Declares runner labels newer than the bundled actionlint knows (ubuntu-24.04)
-          GITHUB_ACTIONS_CONFIG_FILE: actionlint.yml
+  lint:
+    permissions:
+      contents: read
+      packages: read
+      statuses: write
+    uses: jaseonline/repo-template/.github/workflows/reusable-super-linter.yml@ef8009c3a6ae8bb9cdf457f63a2fb699ea9877c9 # v1.3.0
+    with:
+      # Biome formats this repository (npm run lint), so Prettier would fight it.
+      disabled_linters: JAVASCRIPT_PRETTIER JSON_PRETTIER JSONC_PRETTIER
