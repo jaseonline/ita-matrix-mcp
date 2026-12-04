@@ -1,3 +1,5 @@
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
+
 # Changelog
 
 All notable changes to this project are recorded here. The format follows
@@ -22,6 +24,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- CI lints the whole repository with the shared super-linter workflow from `repo-template`, and the existing findings
+  are fixed.
 - `SECURITY.md` replaced the GitHub template with a real policy: supported versions, private reporting, scope and
   deployment hardening.
 - The `salesCity` description no longer claims it finds cheaper pricing, and the Node routing reference now carries the

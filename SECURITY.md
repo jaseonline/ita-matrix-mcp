@@ -15,7 +15,7 @@ before reporting it.
 
 Please do **not** open public issues for security problems. Report privately instead:
 
-- **GitHub Security Advisory**: https://github.com/jaseonline/ita-matrix-mcp/security/advisories/new
+- **GitHub Security Advisory**: <https://github.com/jaseonline/ita-matrix-mcp/security/advisories/new>
 
 ### What to include
 

@@ -1,0 +1,3 @@
+[codespell]
+# VIE is an airport code; "lond" is a deliberate partial-name lookup.
+ignore-words-list = vie,lond

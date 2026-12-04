@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-next-line MD013 MD041 MD045 -->
 <img src="https://socialify.dev/jaseonline/ita-matrix-mcp/image?custom_description=%F0%9F%9B%AB+Breathing+new+life+into+an+old+tool.+An+ITA+Matrix+MCP+server+to+optimise+airfare+searches.+multi-city+trips+and+ITA+routing+language%2C+over+STDIO+or+Streamable+HTTP.&description=1&font=Jost&forks=1&issues=1&language=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2Fjaseonline%2Fita-matrix-mcp%2F949385637ea426615d72f498df8205bf3f25927c%2Fcloudflare%2Fsrc%2Fassets%2Fita-software-logo-svg-vector.svg&name=1&owner=1&pattern=Solid&pulls=1&stargazers=1&theme=Auto" >
 
 An MCP server that searches [ITA Matrix](https://matrix.itasoftware.com) — Google's fare engine, the one behind a lot of airline and OTA search — so Claude can plan genuinely complex itineraries.
@@ -80,7 +81,7 @@ Call `routing_language_reference` for the full syntax.
 ## Tools
 
 | Tool | What it does |
-|---|---|
+| --- | --- |
 | `search_flights` | The workhorse. 1–6 legs: one-way, round-trip, multi-city, open-jaw. Per-leg routing codes. |
 | `get_itinerary_details` | Expands one result into per-segment booking class (RBD), fare basis, and aircraft type, then appends an agent brief (one GDS-style line per flight) and booking links. Pass `links: false` to omit them. |
 | `search_flexible_dates` | Scans a date range for the cheapest departure date. |
@@ -92,7 +93,7 @@ Call `routing_language_reference` for the full syntax.
 Prompts are ready-made workflows, shown as slash commands or menu items in clients that support them. They are neutral by default: home airports, currency and cabin are arguments.
 
 | Prompt | What it does |
-|---|---|
+| --- | --- |
 | `plan_trip` | Turns a trip in plain words into a sequence of searches, ending with the best one to three options. |
 | `hunt_premium_fare` | Looks for a cheap business or first fare by varying the origin, then narrowing by alliance and fare bucket. |
 | `explain_empty_search` | Relaxes one constraint at a time, then checks whether Matrix itself is responding. |
@@ -100,7 +101,7 @@ Prompts are ready-made workflows, shown as slash commands or menu items in clien
 Resources are read-only documents a client can attach to a conversation.
 
 | Resource | What it holds |
-|---|---|
+| --- | --- |
 | `ita://reference/routing` | The same routing reference as the `routing_language_reference` tool. |
 | `ita://guides/fare-strategy` | Search order and tactics for finding cheaper fares. |
 
@@ -127,7 +128,7 @@ Claude Desktop connects to remote servers **from Anthropic's cloud, not from you
 ### Variables
 
 | Env var | Default | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `PORT` | `3000` | Listen port. |
 | `ITA_MATRIX_SECRET_PATH` | *(unset)* | Mounts MCP at `/mcp/<secret>` instead of `/mcp`. The URL then acts as the credential. |
 | `ITA_MATRIX_ALLOWED_HOSTS` | *(unset)* | Comma-separated Host allowlist, guarding against DNS rebinding. |
@@ -141,6 +142,7 @@ A documented template is in [`.env.example`](.env.example); Node 20.6+ can load 
 
 Each HTTP session gets its own server instance. Idle sessions are swept after 30 minutes, and closed sessions are dropped immediately.
 
+<!-- markdownlint-disable-next-line MD013 -->
 The search cache is process-wide rather than per-session, because MCP sessions are much shorter-lived than a user's train of thought — a reconnect or a 30-minute pause would otherwise throw away results the model was still holding a Search ID for. IDs are random (`s-a7f2c9d41b3e`) so they stay unguessable between clients, and entries expire after 6 hours. If Matrix's own pricing session expires first, `get_itinerary_details` re-runs the original search and re-locates the itinerary by flight number rather than failing.
 
 ## How it works
@@ -151,7 +153,7 @@ Matrix is a Google "Alkali" app fronting the old QPX fare engine. Every call is 
 - `POST /v1/summarize` — expand one solution (RBDs, aircraft), reusing the   search's `session` + `solutionSet`, so detail lookups skip the engine re-run
 - `GET /v1/locationTypes/...` — airport autocomplete
 
-**Key discovery.** The key is not in the page HTML; it's in a gstatic Alkali bundle, which contains about seven `AIza…` strings of which only two are authorized for this API. So candidates are *validated* against a cheap endpoint before use, then cached for 30 days, rather than taking the first regex match. If Google rotates keys, the server re-discovers automatically. 
+**Key discovery.** The key is not in the page HTML; it's in a gstatic Alkali bundle, which contains about seven `AIza…` strings of which only two are authorized for this API. So candidates are *validated* against a cheap endpoint before use, then cached for 30 days, rather than taking the first regex match. If Google rotates keys, the server re-discovers automatically.
 
 **Quirks handled.** The engine refuses server-side price sorting on multi-slice trips, so sorting is always done client-side. Premium economy is `PREMIUM-COACH` on the wire while every other cabin uses the plain enum form. Matrix intermittently returns "service is currently unavailable"; that is retried with backoff.
 
@@ -190,4 +192,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the checks pull requests go
 
 ## Licence
 
+<!-- markdownlint-disable-next-line MD013 -->
 GPL-2.0-only; see [LICENSE](LICENSE). The booking-link builders in `src/handoff.js` are derived from [ita-matrix-powertools](https://github.com/adamhwang/ita-matrix-powertools) (GPL-2.0-only, by paul21, Steppo and Adam Hwang). The server itself began as [Filip-Kin/ita-matrix-mcp](https://github.com/Filip-Kin/ita-matrix-mcp), which declares the MIT licence; that code is MIT-licensed material incorporated into this GPL-2.0 work.

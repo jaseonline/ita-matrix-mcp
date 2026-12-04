@@ -11,7 +11,7 @@ full checkout**. Only this folder needs `npm install`: `wrangler.jsonc` aliases
 the SDK and zod to `cloudflare/node_modules`.
 
 | File | Role |
-|---|---|
+| --- | --- |
 | `src/index.js` | Entry point. Mounts MCP at `/mcp/<secret>`; fails closed with no secret. |
 | `src/runtime.js` | Wires the shared server to Worker bindings: KV for the API key (30 days) and searches (6 hours). |
 
@@ -51,7 +51,7 @@ Against a deployed Worker: `BASE=https://... SECRET=... node test/local.mjs`.
 ## Configuration
 
 | Name | Kind | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `ITA_MATRIX_SECRET_PATH` | secret | **Required.** Path segment after `/mcp/`. |
 | `ITA_MATRIX_TIMEOUT_MS` | var | Upstream timeout per Matrix call (default 150000). |
 | `ITA_MATRIX_ALLOWED_HOSTS` | var | Comma-separated hostnames; only needed behind a custom domain. |

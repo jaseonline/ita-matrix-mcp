@@ -31,7 +31,8 @@ const UA =
 
 // Verified working as of the last protocol check. Used before falling back to
 // a full bundle scrape, which costs a ~2 MB download.
-const SEEDS = ["AIzaSyBH1mte6BdKzvf0c2mYprkyvfHCRWmfX7g", "AIzaSyA-9pyRbyL7NFyQLAFM7bjEXdUHEZv6RRo"];
+// Public keys of the Matrix web app, not private credentials.
+const SEEDS = ["AIzaSyBH1mte6BdKzvf0c2mYprkyvfHCRWmfX7g", "AIzaSyA-9pyRbyL7NFyQLAFM7bjEXdUHEZv6RRo"]; // gitleaks:allow
 
 /** Pull every AIza-shaped candidate out of the homepage and its alkali bundle. */
 async function discoverCandidates(fetchImpl) {
