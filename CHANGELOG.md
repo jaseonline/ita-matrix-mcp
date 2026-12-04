@@ -25,6 +25,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- Worker: updated `agents` to 0.34.1 and `wrangler` to 4.169.0 (with the matching `workerd` in `allowScripts`); CI now
+  uses `actions/checkout` 7.0.1 and `actions/setup-node` 7.1.0.
 - CI lints the whole repository with the shared super-linter workflow from `repo-template`, and the existing findings
   are fixed.
 - `SECURITY.md` replaced the GitHub template with a real policy: supported versions, private reporting, scope and
