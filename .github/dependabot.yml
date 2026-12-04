@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Both packages in one entry: @modelcontextprotocol/server must stay at the same exact version in each (a test
+  # checks it), so their updates have to arrive in the same pull request.
+  - package-ecosystem: "npm"
+    directories: ["/", "/cloudflare"]
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      mcp-sdk:
+        patterns: ["@modelcontextprotocol/*", "zod"]
+      dev-dependencies:
+        dependency-type: "development"

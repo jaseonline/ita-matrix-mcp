@@ -10,6 +10,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Grouped Dependabot updates for GitHub Actions and both npm packages, so the MCP SDK versions move together.
 - `mcp.json` manifest describing the transports, environment variables and tools, with a test that keeps it in step
   with the tools the server actually registers.
 - `.env.example` documenting every environment variable.
