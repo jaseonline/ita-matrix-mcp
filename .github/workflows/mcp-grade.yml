@@ -1,5 +1,6 @@
-# .github/workflows/mcp-grade.yml
+---
 name: mcp-grade
+
 on:
   push:
     paths:
@@ -17,14 +18,7 @@ permissions:
   contents: read
 
 jobs:
-  scan:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: lipon101/mcp-grade@0752a8ae31d2093acd0753ec6cec46ff10ea9656
-        id: scan
-        with:
-          fail-under: C
-      - name: Show grade
-        if: always()
-        run: echo "Grade ${{ steps.scan.outputs.grade }} (${{ steps.scan.outputs.score }}/100)"
+  mcp-grade:
+    permissions:
+      contents: read
+    uses: jaseonline/repo-template/.github/workflows/reusable-mcp-grade.yml@ef8009c3a6ae8bb9cdf457f63a2fb699ea9877c9 # v1.3.0
