@@ -13,6 +13,6 @@ jobs:
       contents: read
       pull-requests: write
       id-token: write
-    uses: jaseonline/repo-template/.github/workflows/reusable-claude-review.yml@22ba88b7e8cc4bf713657162717e54fe10bacda1 # v1.8.3
+    uses: jaseonline/repo-template/.github/workflows/reusable-claude-review.yml@c16c9d90cb50757706e11eb4eac17151c718fde8 # v1.10.0
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
