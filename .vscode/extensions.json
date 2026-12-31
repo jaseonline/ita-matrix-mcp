@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "charliermarsh.ruff",
+    "biomejs.biome",
+    "EditorConfig.EditorConfig",
+    "DavidAnson.vscode-markdownlint",
+    "tamasfe.even-better-toml",
+    "usernamehw.errorlens"
+  ]
+}
